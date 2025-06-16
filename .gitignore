@@ -51,4 +51,5 @@ Thumbs.db
 
 # Database
 *.db
-*.sqlite
+*.sqlitenode_modules/
+.env

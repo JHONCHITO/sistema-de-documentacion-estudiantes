@@ -1,4 +1,3 @@
-// Configuración para MySQL/phpMyAdmin
 generator client {
   provider = "prisma-client-js"
 }
@@ -12,20 +11,16 @@ model Student {
   id              String    @id @default(cuid())
   nombre          String
   apellido        String
-  email           String    @unique
+  email           String
   telefono        String?
   carrera         String
   semestre        Int
   fechaNacimiento DateTime?
   direccion       String?
-  cedula          String    @unique
+  cedula          String
   estado          String    @default("Activo")
   createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-
-  // Relaciones
-  documentos      Document[]
-  procesos        StudentProcess[]
+  updatedAt       DateTime  @default(now()) @updatedAt
 
   @@map("students")
 }
@@ -33,16 +28,13 @@ model Student {
 model Document {
   id          String   @id @default(cuid())
   titulo      String
-  tipo        String   // "identidad", "academico", "medico", "financiero", "legal", "otros"
+  tipo        String
   descripcion String?
   archivo     String?
-  estado      String   @default("Pendiente") // "Pendiente", "Aprobado", "Rechazado"
+  estado      String   @default("Pendiente")
   studentId   String
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Relaciones
-  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("documents")
 }
@@ -53,14 +45,11 @@ model AcademicProcess {
   descripcion String?
   fechaInicio DateTime
   fechaFin    DateTime
-  estado      String   @default("Planificado") // "Planificado", "Activo", "Completado", "Cancelado"
+  estado      String   @default("Planificado")
   semestre    String
-  tipo        String   @default("Proceso") // "Proceso", "Evaluacion", "Evento"
+  tipo        String   @default("Proceso")
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Relaciones
-  estudiantes StudentProcess[]
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("academic_processes")
 }
@@ -69,16 +58,11 @@ model StudentProcess {
   id        String   @id @default(cuid())
   studentId String
   processId String
-  estado    String   @default("Inscrito") // "Inscrito", "En Progreso", "Completado", "Retirado"
+  estado    String   @default("Inscrito")
   nota      Float?
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now()) @updatedAt
 
-  // Relaciones
-  student   Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  process   AcademicProcess  @relation(fields: [processId], references: [id], onDelete: Cascade)
-
-  @@unique([studentId, processId])
   @@map("student_processes")
 }
 
@@ -88,11 +72,11 @@ model Schedule {
   descripcion String?
   fechaInicio DateTime
   fechaFin    DateTime
-  tipo        String   // "Academico", "Administrativo", "Evaluacion", "Receso", "Evento"
+  tipo        String
   color       String   @default("#3b82f6")
-  estado      String   @default("Programado") // "Programado", "En Curso", "Completado", "Cancelado"
+  estado      String   @default("Programado")
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("schedules")
 }
@@ -101,27 +85,27 @@ model Mockup {
   id          String   @id @default(cuid())
   titulo      String
   descripcion String?
-  categoria   String   // "Dashboard", "Formulario", "Reporte", "Interfaz"
+  categoria   String
   archivo     String?
-  estado      String   @default("Borrador") // "Borrador", "Revision", "Aprobado", "Implementado"
+  estado      String   @default("Borrador")
   version     String   @default("1.0")
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("mockups")
 }
 
 model DocumentationStudy {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   titulo      String
   descripcion String?
-  tipo        String   // "Analisis", "Estadistica", "Tendencia", "Reporte"
-  resultado   String?  @db.Text
-  estado      String   @default("En Progreso") // "En Progreso", "Completado", "Archivado"
-  fechaInicio DateTime @default(now())
+  tipo        String
+  resultado   String?   @db.Text
+  estado      String    @default("En Progreso")
+  fechaInicio DateTime  @default(now())
   fechaFin    DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
 
   @@map("documentation_studies")
 }
@@ -130,12 +114,12 @@ model ProcessAnalysis {
   id          String   @id @default(cuid())
   titulo      String
   descripcion String?
-  tipo        String   // "Rendimiento", "Estadistica", "Tendencia", "Comparativo"
-  datos       String?  @db.Text // JSON con los datos del análisis
+  tipo        String
+  datos       String?  @db.Text
   resultado   String?  @db.Text
   estado      String   @default("En Progreso")
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@map("process_analysis")
 }

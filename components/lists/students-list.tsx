@@ -1,8 +1,20 @@
 import { getStudents, deleteStudent } from "@/lib/actions/student-actions"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle
+} from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Trash2, Mail, Phone, MapPin, Calendar, CreditCard } from "lucide-react"
+import {
+  Trash2,
+  Mail,
+  Phone,
+  MapPin,
+  Calendar,
+  CreditCard
+} from "lucide-react"
 
 export default async function StudentsList() {
   const students = await getStudents()
@@ -38,14 +50,21 @@ export default async function StudentsList() {
                   <CardTitle className="text-lg">
                     {student.nombre} {student.apellido}
                   </CardTitle>
-                  <CardDescription className="flex items-center gap-2 mt-1">
+
+                  {/* ✅ Este div reemplaza al CardDescription */}
+                  <div className="text-sm text-muted-foreground flex items-center gap-2 mt-1">
                     <Badge variant="outline">{student.carrera}</Badge>
                     <span>•</span>
                     <span>{student.semestre}° Semestre</span>
                     <span>•</span>
-                    <Badge variant={student.estado === "Activo" ? "default" : "secondary"}>{student.estado}</Badge>
-                  </CardDescription>
+                    <Badge
+                      variant={student.estado === "Activo" ? "default" : "secondary"}
+                    >
+                      {student.estado}
+                    </Badge>
+                  </div>
                 </div>
+
                 <form action={handleDelete.bind(null, student.id)}>
                   <Button variant="ghost" size="sm" type="submit">
                     <Trash2 className="h-4 w-4 text-destructive" />
@@ -53,6 +72,7 @@ export default async function StudentsList() {
                 </form>
               </div>
             </CardHeader>
+
             <CardContent className="pt-0">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                 <div className="flex items-center gap-2">
